@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175826-1C1F-Earliest-swapping-minimizes-total-dephasing-with-an-exact-slack",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $x=(x_1,\\dots,x_n)$, $n\\ge1$, be nonnegative real ready times. A merge at $i\\in\\{1,\\dots,n-1\\}$ costs $c_i(x)=|x_i-x_{i+1}|$ and replaces $x_i,x_{i+1}$ by $\\max(x_i,x_{i+1})$, giving $T_ix$. A complete history $H$ is a sequence of $n-1$ merges $i_0,\\dots,i_{n-2}$ with $x^{(0)}=x$, $x^{(s+1)}=T_{i_s}x^{(s)}$, and cost $C_H(x)=\\sum_s c_{i_s}(x^{(s)})$; $D^\\star(x)=\\min_H C_H(x)$ (zero for $n=1$). A greedy history merges at each stage an adjacent pair minimizing $\\max(x_i,x_{i+1})$, with ties broken arbitrarily. Put $M(x)=\\max_j x_j$ and $P(x)=M(x)+\\sum_{j=1}^{n-1}\\max(x_j,x_{j+1})-\\sum_{j=1}^n x_j$. The merge slack is $\\delta_i(x)=[\\max(x_{i-1},m)-\\max(x_{i-1},x_i)]+[\\max(m,x_{i+2})-\\max(x_{i+1},x_{i+2})]$ with $m=\\max(x_i,x_{i+1})$, where the first bracket is omitted if $i=1$ and the second if $i+1=n$. Claim: for every $n\\ge1$ and $x\\in\\mathbb R_{\\ge0}^n$, (i) $D^\\star(x)=P(x)$, i.e. the minimum exists and equals $P(x)$; (ii) complete greedy histories exist and each has $C_H(x)=P(x)$, whatever the tie choices; (iii) for every complete history $H$, $C_H(x)-P(x)=\\sum_{s=0}^{n-2}\\delta_{i_s}(x^{(s)})$ with every term $\\ge0$, so $H$ is optimal iff all its merge slacks vanish.",
+          "title": "Earliest swapping minimizes total dephasing, with an exact slack identity",
+          "value": "In a repeater chain with fixed link ready times, entanglement swaps cause dephasing of the earlier-ready links while they wait. Kamin, Shchukin, Schmidt and van Loock conjectured (Eq. (41)) that always swapping the adjacent pair with smallest maximum ready time minimizes total dephasing; they had verified it only up to length eight. This result settles it for every length.\n\nThe proof uses the potential $P$. A one-step identity $c_i(x)+P(T_ix)-P(x)=\\delta_i(x)$ (using $2\\max(u,v)=u+v+|u-v|$) shows each merge has nonnegative slack. Greedy steps have zero slack, and telescoping gives $C_H(x)-P(x)=\\sum_s\\delta$. Hence every history costs at least $P$, greedy histories attain it, and a history is optimal iff all slacks vanish. This works for arbitrary real ready times and every tie rule."
+        },
+        "zh": {
+          "statement": "设 $x=(x_1,\\dots,x_n)$($n\\ge1$)为非负实数准备时间。在位置 $i\\in\\{1,\\dots,n-1\\}$ 的合并代价为 $c_i(x)=|x_i-x_{i+1}|$,并将 $x_i,x_{i+1}$ 替换为 $\\max(x_i,x_{i+1})$,得到 $T_ix$。完整历史 $H$ 是由 $n-1$ 次合并 $i_0,\\dots,i_{n-2}$ 构成的序列,其中 $x^{(0)}=x$,$x^{(s+1)}=T_{i_s}x^{(s)}$,代价 $C_H(x)=\\sum_s c_{i_s}(x^{(s)})$;$D^\\star(x)=\\min_H C_H(x)$($n=1$ 时为 0)。贪心历史在每一步合并使 $\\max(x_i,x_{i+1})$ 最小的相邻对,平局任意选取。记 $M(x)=\\max_j x_j$,$P(x)=M(x)+\\sum_{j=1}^{n-1}\\max(x_j,x_{j+1})-\\sum_{j=1}^n x_j$。合并松弛量为 $\\delta_i(x)=[\\max(x_{i-1},m)-\\max(x_{i-1},x_i)]+[\\max(m,x_{i+2})-\\max(x_{i+1},x_{i+2})]$,其中 $m=\\max(x_i,x_{i+1})$;当 $i=1$ 时省略第一个括号,当 $i+1=n$ 时省略第二个括号。命题:对每个 $n\\ge1$ 及 $x\\in\\mathbb R_{\\ge0}^n$,(i)$D^\\star(x)=P(x)$,即最小值存在且等于 $P(x)$;(ii)完整贪心历史存在,且无论如何处理平局,每个都满足 $C_H(x)=P(x)$;(iii)对每个完整历史 $H$,$C_H(x)-P(x)=\\sum_{s=0}^{n-2}\\delta_{i_s}(x^{(s)})$,且每一项 $\\ge0$,因此 $H$ 最优当且仅当其所有合并松弛量均为零。",
+          "title": "最早交换使总退相干最小,并给出精确的松弛量恒等式",
+          "value": "在准备时间固定的量子中继链中,纠缠交换会使先就绪的链路在等待期间发生退相干。Kamin、Shchukin、Schmidt 与 van Loock 猜想(式(41)):总是交换最大准备时间最小的相邻对可使总退相干最小;他们仅验证到长度八。本结果对所有长度解决了该猜想。\n\n证明以势函数 $P$ 为核心。单步恒等式 $c_i(x)+P(T_ix)-P(x)=\\delta_i(x)$(利用 $2\\max(u,v)=u+v+|u-v|$)表明每次合并的松弛量非负。贪心步的松弛量为零,再经叠加求和得 $C_H(x)-P(x)=\\sum_s\\delta$。因此每个历史的代价至少为 $P$,贪心历史达到该值,且历史最优当且仅当所有松弛量为零。该结论对任意实数准备时间及任意平局规则成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 3372..3521 sha256 1d30504d322dd099d34c07dbe439353e4c208339e5d16cb93cead2b9c6376831; quote_2: bytes 4026..4115 sha256 46abe1bba55ceeb94272f78b25cb0d926f1a0ba87d9857dc98dd3ab0f89de458; quote_3: bytes 2201..2315 sha256 09340198a1d3f30d84afde76c504ac32f1a2a78b45ab0e03f1fa6b5b1eed3ef9; quote_4: bytes 3037..3099 sha256 cb87467ac4f09f382e8d4e11b31b272695ebfde12c62a5523400ae09d2d96b0c",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23904475\", \"current_version\": 1, \"doi\": \"10.5281/zenodo.23904476\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 12096, \"sha256\": \"f2c7ce85df347bfe8ef46202b170129c3baca0698e3ca493ec4e4879eca7e1f8\", \"url\": \"/api/v1/collected-papers/kamin-shchukin-schmidt-van-loock-2023-swap-earliest-dephasing/files/source?version=1\"}, \"work\": \"kamin-shchukin-schmidt-van-loock-2023-swap-earliest-dephasing\"}",
+        "revision": "003b9d6c8d6a0a410ce1dccd892ddc11afdf6c99",
+        "sha256": "f0f9d58a75af60519281eb781b4fd57de12bae10a561b9b6a1c12f28b7a06101"
+      },
+      "state": "preparing",
+      "target_digest": "03092dc6dd58ffa5ada6427597f9f6491c58b8b7d6f6e2702538463fe5fe857b"
+    }
+  }
 }

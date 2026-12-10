@@ -24,6 +24,30 @@
           "value": "在准备时间固定的量子中继链中,纠缠交换会使先就绪的链路在等待期间发生退相干。Kamin、Shchukin、Schmidt 与 van Loock 猜想(式(41)):总是交换最大准备时间最小的相邻对可使总退相干最小;他们仅验证到长度八。本结果对所有长度解决了该猜想。\n\n证明以势函数 $P$ 为核心。单步恒等式 $c_i(x)+P(T_ix)-P(x)=\\delta_i(x)$(利用 $2\\max(u,v)=u+v+|u-v|$)表明每次合并的松弛量非负。贪心步的松弛量为零,再经叠加求和得 $C_H(x)-P(x)=\\sum_s\\delta$。因此每个历史的代价至少为 $P$,贪心历史达到该值,且历史最优当且仅当所有松弛量为零。该结论对任意实数准备时间及任意平局规则成立。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=1$: the only history is empty, cost $0=P(x)$, no slacks. Merges at the ends ($i=1$ or $i=n-1$) drop the missing-neighbour term of $\\delta$. Ties in the greedy choice are allowed (weak inequalities). Zero ready times are allowed.",
+        "correspondence": {
+          "conclusion": "$D^\\star(x)=P(x)$ (minimum over complete histories attained and equal to $P$); complete greedy histories exist and every one, whatever the tie choices, costs $P(x)$; the exact regret identity $C_H(x)-P(x)=\\sum_{s=0}^{n-2}\\delta_{i_s}(x^{(s)})$ with all $\\delta_{i_s}(x^{(s)})\\ge0$; a history is optimal iff every merge slack is zero.",
+          "correspondence": "The Lean follows the source's model exactly, with 0-based indices. `swapMerge l i = take i ++ [max x_i x_{i+1}] ++ drop (i+2)` is T_i, and `swapCost` is |x_i - x_{i+1}|. `IsSwapHistory` requires every merge to be valid (`i+1 < length`) and the final list to be a singleton, so a history has exactly n-1 merges. `swapPotential` is M + Σ adjacent maxima − Σ entries. `swapSlack` reproduces δ_i: the left term appears iff the 0-based index is positive (source i>1), and the right term iff `i+2 < length` (source i+1<n). The proposition asserts several things for every nonempty nonnegative real list, all matching Theorem 1. First, `IsLeast` of the set of complete-history costs at P, i.e. D* = min_H C_H = P. Second, existence of a greedy history, plus cost P for every greedy history under an arbitrary tie rule (the greedy rule is a weak ≤ against every valid pair). Third, the exact regret identity with nonnegative slacks. Fourth, the claim that a history is optimal iff all its slacks vanish; optimal is encoded as cost = P, which is equivalent because D* = P. No hypotheses are added or dropped. The statement is nonvacuous (e.g. the source example x=(1,2,4,3), where P=4) and true as encoded.",
+          "definitions": "Ready times $x=(x_1,\\dots,x_n)$, $n\\ge1$, nonnegative reals. A merge at $i\\in\\{1,\\dots,n-1\\}$ costs $c_i(x)=|x_i-x_{i+1}|$ and produces $T_ix=(x_1,\\dots,x_{i-1},\\max(x_i,x_{i+1}),x_{i+2},\\dots,x_n)$. A complete history $H$ is a sequence of $n-1$ valid merges $i_0,\\dots,i_{n-2}$ with $x^{(0)}=x$, $x^{(s+1)}=T_{i_s}x^{(s)}$; $C_H(x)=\\sum_s c_{i_s}(x^{(s)})$. $D^\\star(x)=\\min_H C_H(x)$ (zero on a singleton). A greedy history chooses at each stage a pair minimizing $\\max(x_i,x_{i+1})$, ties arbitrary. $M(x)=\\max_jx_j$, $P(x)=M(x)+\\sum_{j=1}^{n-1}\\max(x_j,x_{j+1})-\\sum_jx_j$. Merge slack $\\delta_i(x)$ with $a=x_i,b=x_{i+1},m=\\max(a,b)$: $[\\max(x_{i-1},m)-\\max(x_{i-1},a)]$ if $i>1$ (else 0) plus $[\\max(m,x_{i+2})-\\max(b,x_{i+2})]$ if $i+1<n$ (else 0).",
+          "hypotheses": "$n\\ge1$ and all ready times nonnegative reals. Nothing else.",
+          "reviewer": "site-review-w3ahiIcCrMEtzm_AfJBjYXzAeSrGdVj_MYlJOXrAjCU",
+          "scope": "Original curated target direct-b45253ab8a00075e8a80d8f5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $x=(x_1,\\dots,x_n)$, $n\\ge1$, be nonnegative real ready times. A merge at $i\\in\\{1,\\dots,n-1\\}$ costs $c_i(x)=|x_i-x_{i+1}|$ and replaces $x_i,x_{i+1}$ by $\\max(x_i,x_{i+1})$, giving $T_ix$. A complete history $H$ is a sequence of $n-1$ merges $i_0,\\dots,i_{n-2}$ with $x^{(0)}=x$, $x^{(s+1)}=T_{i_s}x^{(s)}$, and cost $C_H(x)=\\sum_s c_{i_s}(x^{(s)})$; $D^\\star(x)=\\min_H C_H(x)$ (zero for $n=1$). A greedy history merges at each stage an adjacent pair minimizing $\\max(x_i,x_{i+1})$, with ties broken arbitrarily. Put $M(x)=\\max_j x_j$ and $P(x)=M(x)+\\sum_{j=1}^{n-1}\\max(x_j,x_{j+1})-\\sum_{j=1}^n x_j$. The merge slack is $\\delta_i(x)=[\\max(x_{i-1},m)-\\max(x_{i-1},x_i)]+[\\max(m,x_{i+2})-\\max(x_{i+1},x_{i+2})]$ with $m=\\max(x_i,x_{i+1})$, where the first bracket is omitted if $i=1$ and the second if $i+1=n$. Claim: for every $n\\ge1$ and $x\\in\\mathbb R_{\\ge0}^n$, (i) $D^\\star(x)=P(x)$, i.e. the minimum exists and equals $P(x)$; (ii) complete greedy histories exist and each has $C_H(x)=P(x)$, whatever the tie choices; (iii) for every complete history $H$, $C_H(x)-P(x)=\\sum_{s=0}^{n-2}\\delta_{i_s}(x^{(s)})$ with every term $\\ge0$, so $H$ is optimal iff all its merge slacks vanish."
+        },
+        "dependencies": "Only the one-step identity $c_i(x)+P(T_ix)-P(x)=\\delta_i(x)$, the observation that greedy steps have zero slack, and telescoping; $2\\max(u,v)=u+v+|u-v|$.",
+        "domains": "$n\\in\\mathbb N$, $n\\ge1$; $x\\in\\mathbb R_{\\ge0}^n$; histories are finite sequences of merge indices.",
+        "evidence": {
+          "audit_sha256": "30d07173ca53d04dd2d81f9b95b422e26634209bf7b2314bc6a846c2f8aba4de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "afae58d49f5b6fc0f81e477882a06601890a3dab3bc25da3c2da589acb80f656"
+        },
+        "nonvacuity": "Any nonempty nonnegative vector works, e.g. the source example $x=(1,2,4,3)$ where $P(x)=4$ and the non-greedy history merging the last pair first also costs 4, illustrating that greediness is sufficient but not necessary.",
+        "preparer": "site-publication-003b9d6c8d6a0a410ce1dccd892ddc11afdf6c99",
+        "reviewer": "site-review-w3ahiIcCrMEtzm_AfJBjYXzAeSrGdVj_MYlJOXrAjCU",
+        "source_sha256": "f0f9d58a75af60519281eb781b4fd57de12bae10a561b9b6a1c12f28b7a06101",
+        "target_digest": "03092dc6dd58ffa5ada6427597f9f6491c58b8b7d6f6e2702538463fe5fe857b"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "003b9d6c8d6a0a410ce1dccd892ddc11afdf6c99",
         "sha256": "f0f9d58a75af60519281eb781b4fd57de12bae10a561b9b6a1c12f28b7a06101"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03092dc6dd58ffa5ada6427597f9f6491c58b8b7d6f6e2702538463fe5fe857b"
     }
   }
